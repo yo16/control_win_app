@@ -1,0 +1,1 @@
+from .research_main import research_window_controls
