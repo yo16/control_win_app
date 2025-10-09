@@ -25,20 +25,20 @@ def yomitoku_window_text(left: int, top: int, right: int, bottom: int, do_ocr_te
         json_data = json.load(f)
     #print(json_data)
     # json_dataの中の、figures>paragraphs配列のcontentsとboxを取得
-    paragraphs = []
+    texts = []
     for figure in json_data["figures"]:
         for paragraph in figure["paragraphs"]:
-            paragraphs.append({
+            texts.append({
                 "contents": paragraph["contents"],
                 "box": paragraph["box"],
                 "figure_box": figure["box"]
             })
     for paragraph in json_data["paragraphs"]:
-        paragraphs.append({
+        texts.append({
             "contents": paragraph["contents"],
             "box": paragraph["box"],
             "figure_box": None
         })
-    #print(paragraphs)
+    #print(texts)
 
-    return paragraphs
+    return texts
